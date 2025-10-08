@@ -5,15 +5,18 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-root',
-    standalone: true,
-    imports: [RouterOutlet, MatToolbarModule, MatIconModule, CommonModule],
-    template: `
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet, MatToolbarModule, MatIconModule, CommonModule],
+  template: `
     <div class="app-container">
       <!-- Header Corporativo -->
       <header class="app-header">
         <div class="header-content">
           <div class="logo">
+            <div class="logo-icon">
+              <mat-icon class="exchange-icon">currency_exchange</mat-icon>
+            </div>
             <span class="logo-text">
               <span class="logo-line1">Cezi Exchange</span>
               <span class="logo-line2">Banking</span>
@@ -44,7 +47,7 @@ import { CommonModule } from '@angular/common';
       </footer>
     </div>
   `,
-    styles: [`
+  styles: [`
     .app-container {
       min-height: 100vh;
       display: flex;
@@ -93,5 +96,5 @@ import { CommonModule } from '@angular/common';
   `]
 })
 export class AppComponent {
-    title = 'Cezi Exchange Banking';
+  title = 'Cezi Exchange Banking';
 }
