@@ -1,0 +1,721 @@
+/* ============================================
+   ITAÚ BANK THEME - Design System
+   Cores, tipografia e padrões visuais bancários
+   ============================================ */
+
+:root {
+    /* === Cores Primárias Itaú === */
+    --itau-orange-primary: #EC7000;
+    --itau-orange-dark: #D96500;
+    --itau-orange-light: #FF8C42;
+    --itau-orange-lighter: #FFF4EC;
+
+    /* === Cores Secundárias === */
+    --itau-blue-primary: #003D82;
+    /* Azul forte e vivo para header */
+    --itau-blue-dark: #002A5C;
+    --itau-blue-light: #E8F4FD;
+    --itau-green-primary: #2D5016;
+    /* Verde escuro para botão convert */
+    --itau-green-dark: #1E3610;
+    --itau-green-light: #A8D08D;
+
+    /* === Cores Neutras === */
+    --itau-white: #FFFFFF;
+    --itau-gray-50: #F8F9FA;
+    --itau-gray-100: #E9ECEF;
+    --itau-gray-200: #DEE2E6;
+    --itau-gray-300: #CED4DA;
+    --itau-gray-400: #ADB5BD;
+    --itau-gray-500: #6C757D;
+    --itau-gray-600: #495057;
+    --itau-gray-700: #343A40;
+    --itau-gray-800: #212529;
+    --itau-gray-900: #0D1117;
+
+    /* === Cores Funcionais === */
+    --itau-success: #28A745;
+    --itau-success-light: #D4EDDA;
+    --itau-error: #DC3545;
+    --itau-error-light: #F8D7DA;
+    --itau-warning: #FFC107;
+    --itau-warning-light: #FFF3CD;
+    --itau-info: #0D6EFD;
+    --itau-info-light: #D1E7FF;
+
+    /* === Sombras (Banking Security Feel) === */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* === Espaçamento === */
+    --spacing-xs: 0.25rem;
+    /* 4px */
+    --spacing-sm: 0.5rem;
+    /* 8px */
+    --spacing-md: 1rem;
+    /* 16px */
+    --spacing-lg: 1.5rem;
+    /* 24px */
+    --spacing-xl: 2rem;
+    /* 32px */
+    --spacing-2xl: 3rem;
+    /* 48px */
+
+    /* === Border Radius === */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* === Tipografia === */
+    --font-family-primary: 'Inter', 'Itau Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-family-numbers: 'Inter', 'Itau Display', 'Courier New', monospace;
+
+    --font-size-xs: 0.75rem;
+    /* 12px */
+    --font-size-sm: 0.875rem;
+    /* 14px */
+    --font-size-md: 1rem;
+    /* 16px */
+    --font-size-lg: 1.125rem;
+    /* 18px */
+    --font-size-xl: 1.25rem;
+    /* 20px */
+    --font-size-2xl: 1.5rem;
+    /* 24px */
+    --font-size-3xl: 1.875rem;
+    /* 30px */
+    --font-size-4xl: 2.25rem;
+    /* 36px */
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* === Transições === */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* === Z-index === */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--itau-gray-800);
+    background-color: var(--itau-gray-50);
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    color: var(--itau-gray-900);
+}
+
+h1 {
+    font-size: var(--font-size-4xl);
+}
+
+h2 {
+    font-size: var(--font-size-3xl);
+}
+
+h3 {
+    font-size: var(--font-size-2xl);
+}
+
+h4 {
+    font-size: var(--font-size-xl);
+}
+
+h5 {
+    font-size: var(--font-size-lg);
+}
+
+h6 {
+    font-size: var(--font-size-md);
+}
+
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.text-md {
+    font-size: var(--font-size-md);
+}
+
+.text-lg {
+    font-size: var(--font-size-lg);
+}
+
+.text-xl {
+    font-size: var(--font-size-xl);
+}
+
+.font-light {
+    font-weight: var(--font-weight-light);
+}
+
+.font-regular {
+    font-weight: var(--font-weight-regular);
+}
+
+.font-medium {
+    font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+/* ============================================
+   ITAÚ BUTTONS
+   ============================================ */
+
+.btn-itau {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    user-select: none;
+    outline: none;
+}
+
+.btn-itau:focus-visible {
+    outline: 3px solid var(--itau-orange-light);
+    outline-offset: 2px;
+}
+
+.btn-itau:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Primary Button */
+.btn-itau-primary {
+    background-color: var(--itau-orange-primary);
+    color: var(--itau-white);
+    border-color: var(--itau-orange-primary);
+}
+
+.btn-itau-primary:hover:not(:disabled) {
+    background-color: var(--itau-orange-dark);
+    border-color: var(--itau-orange-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-itau-primary:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Secondary Button */
+.btn-itau-secondary {
+    background-color: var(--itau-white);
+    color: var(--itau-orange-primary);
+    border-color: var(--itau-orange-primary);
+}
+
+.btn-itau-secondary:hover:not(:disabled) {
+    background-color: var(--itau-orange-lighter);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Convert Button - Verde Escuro */
+.btn-itau-convert {
+    background-color: var(--itau-green-primary);
+    color: var(--itau-white);
+    border-color: var(--itau-green-primary);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-lg);
+    padding: var(--spacing-lg) var(--spacing-2xl);
+}
+
+.btn-itau-convert:hover:not(:disabled) {
+    background-color: var(--itau-gray-100);
+    color: var(--itau-green-primary);
+    border-color: var(--itau-green-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-itau-convert:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   ITAÚ CARDS
+   ============================================ */
+
+.card-itau {
+    background-color: var(--itau-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-xl);
+    transition: box-shadow var(--transition-base);
+}
+
+.card-itau:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.card-itau-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--itau-gray-200);
+}
+
+.card-itau-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--itau-gray-900);
+}
+
+.card-itau-subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--itau-gray-600);
+    margin-top: var(--spacing-xs);
+}
+
+/* ============================================
+   ITAÚ INPUTS
+   ============================================ */
+
+.input-itau {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: var(--font-size-md);
+    font-family: var(--font-family-primary);
+    color: var(--itau-gray-900);
+    background-color: var(--itau-white);
+    border: 2px solid var(--itau-gray-300);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+    outline: none;
+}
+
+.input-itau:hover {
+    border-color: var(--itau-gray-400);
+}
+
+.input-itau:focus {
+    border-color: var(--itau-orange-primary);
+    box-shadow: 0 0 0 3px var(--itau-orange-lighter);
+}
+
+.input-itau:disabled {
+    background-color: var(--itau-gray-100);
+    cursor: not-allowed;
+}
+
+.input-itau.error {
+    border-color: var(--itau-error);
+}
+
+.input-itau.error:focus {
+    box-shadow: 0 0 0 3px var(--itau-error-light);
+}
+
+/* ============================================
+   ALERTS / NOTIFICATIONS
+   ============================================ */
+
+.alert-itau {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border-left: 4px solid;
+    font-size: var(--font-size-sm);
+}
+
+.alert-itau-success {
+    background-color: var(--itau-success-light);
+    border-color: var(--itau-success);
+    color: var(--itau-gray-800);
+}
+
+.alert-itau-error {
+    background-color: var(--itau-error-light);
+    border-color: var(--itau-error);
+    color: var(--itau-gray-800);
+}
+
+.alert-itau-warning {
+    background-color: var(--itau-warning-light);
+    border-color: var(--itau-warning);
+    color: var(--itau-gray-800);
+}
+
+.alert-itau-info {
+    background-color: var(--itau-info-light);
+    border-color: var(--itau-info);
+    color: var(--itau-gray-800);
+}
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+
+.spinner-itau {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--itau-gray-200);
+    border-top-color: var(--itau-orange-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-orange {
+    color: var(--itau-orange-primary);
+}
+
+.text-success {
+    color: var(--itau-success);
+}
+
+.text-error {
+    color: var(--itau-error);
+}
+
+.text-muted {
+    color: var(--itau-gray-600);
+}
+
+.bg-orange {
+    background-color: var(--itau-orange-primary);
+}
+
+.bg-white {
+    background-color: var(--itau-white);
+}
+
+.bg-gray {
+    background-color: var(--itau-gray-50);
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Mobile First Approach */
+@media (max-width: 640px) {
+    html {
+        font-size: 14px;
+    }
+
+    .card-itau {
+        padding: var(--spacing-md);
+    }
+
+    .app-header .logo {
+        font-size: 1.6rem;
+        justify-content: center;
+    }
+
+    .app-header .logo .logo-text {
+        flex-direction: column;
+        gap: 0;
+        line-height: 0.9;
+        text-align: center;
+    }
+
+    .app-header .logo .logo-line1 {
+        font-size: 0.9em;
+        letter-spacing: 0.03em;
+    }
+
+    .app-header .logo .logo-line2 {
+        font-size: 1.1em;
+        letter-spacing: 0.05em;
+        margin-top: -0.1em;
+    }
+
+    .app-header .header-content {
+        padding: var(--spacing-sm);
+        text-align: center;
+    }
+
+    .app-header .header-subtitle {
+        margin-top: var(--spacing-xs);
+        text-align: center;
+    }
+}
+
+/* Tablet/Mobile intermediário */
+@media (max-width: 768px) and (min-width: 641px) {
+    .app-header .logo {
+        font-size: 2rem;
+    }
+
+    .app-header .logo .logo-text {
+        flex-direction: row;
+        gap: 0.2em;
+    }
+
+    .app-header .logo .logo-line1,
+    .app-header .logo .logo-line2 {
+        letter-spacing: 0.03em;
+    }
+}
+
+@media (min-width: 768px) {
+
+    /* Tablet */
+    .container {
+        max-width: 768px;
+    }
+}
+
+@media (min-width: 1024px) {
+
+    /* Desktop */
+    .container {
+        max-width: 1024px;
+    }
+
+    .app-header {
+        padding: var(--spacing-lg) var(--spacing-2xl);
+    }
+}
+
+@media (min-width: 1280px) {
+
+    /* Large Desktop */
+    .container {
+        max-width: 1280px;
+    }
+}
+
+/* ============================================
+   HEADER STYLES - Azul Forte Itaú
+   ============================================ */
+
+.app-header {
+    background: linear-gradient(135deg, var(--itau-blue-primary) 0%, var(--itau-blue-dark) 100%);
+    color: var(--itau-white);
+    padding: var(--spacing-md) var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+}
+
+.app-header .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.app-header .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header .logo span {
+    background: linear-gradient(135deg, var(--itau-white) 0%, #f0f4f8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.app-header .logo .logo-text {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.app-header .logo .logo-line1,
+.app-header .logo .logo-line2 {
+    background: linear-gradient(135deg, var(--itau-white) 0%, #f0f4f8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.app-header .logo mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+    color: var(--itau-orange-primary);
+}
+
+/* ============================================
+   FOOTER STYLES - Corporativo
+   ============================================ */
+
+.app-footer {
+    background-color: var(--itau-gray-800);
+    color: var(--itau-gray-200);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    text-align: center;
+    margin-top: auto;
+    border-top: 3px solid var(--itau-orange-primary);
+}
+
+.app-footer .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.app-footer .company-info {
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+.app-footer .company-name {
+    font-weight: var(--font-weight-bold);
+    color: var(--itau-orange-primary);
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focus indicators for keyboard navigation */
+*:focus-visible {
+    outline: 3px solid var(--itau-orange-primary);
+    outline-offset: 2px;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

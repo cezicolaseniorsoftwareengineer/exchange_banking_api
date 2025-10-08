@@ -1,0 +1,60 @@
+/* ============================================
+   CURRENCY CONVERTER - ITAÚ THEME
+   Professional Banking Experience
+   ============================================ */
+
+// Angular Material Theme Override (MUST BE FIRST)
+@use '@angular/material' as mat;
+
+// Import Itaú Design System
+@import './styles/itau-theme.scss';
+
+/* Global Styles */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family-primary);
+    background-color: var(--itau-gray-50);
+    color: var(--itau-gray-800);
+}
+
+/* ============================================
+   MATERIAL DESIGN CUSTOMIZATIONS (ITAÚ STYLE)
+   ============================================ */
+.mat-mdc-form-field {
+    width: 100%;
+}
+
+.mat-mdc-card {
+    border-radius: 8px !important;
+}
+
+/* Utility classes */
+.text-center {
+    text-align: center;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Loading animations */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading {
+    animation: spin 1s linear infinite;
+}

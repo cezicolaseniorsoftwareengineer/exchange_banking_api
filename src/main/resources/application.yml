@@ -1,0 +1,80 @@
+# Application Configuration
+spring:
+  application:
+    name: currency-converter-api
+  
+  # Web Configuration
+  web:
+    cors:
+      allowed-origins: 
+        - "http://localhost:4200"
+        - "http://localhost:3000"
+      allowed-methods: 
+        - GET
+        - POST
+        - OPTIONS
+      allowed-headers: "*"
+      allow-credentials: true
+      max-age: 3600
+
+  # Security Configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:}
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Management and Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+# External API Configuration
+external:
+  currency-api:
+    base-url: ${CURRENCY_API_BASE_URL:https://api.exchangerate-api.com/v4/latest}
+    timeout: ${CURRENCY_API_TIMEOUT:5000}
+    retry-attempts: ${CURRENCY_API_RETRY_ATTEMPTS:3}
+    api-key: ${CURRENCY_API_KEY:}
+
+# Application Configuration
+application:
+  currency:
+    cache-duration: ${CACHE_DURATION:300} # 5 minutes in seconds
+    default-from-currency: USD
+    default-to-currency: BRL
+    supported-currencies:
+      - USD
+      - BRL
+      - EUR
+      - GBP
+
+# Logging Configuration
+logging:
+  level:
+    "[com.cezicola.currencyconverter]": INFO
+    "[org.springframework.security]": DEBUG
+    "[org.springframework.web]": INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"
+  file:
+    name: logs/currency-converter-api.log

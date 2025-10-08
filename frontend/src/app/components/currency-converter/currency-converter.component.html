@@ -1,0 +1,115 @@
+<div class="converter-container">
+    <mat-card class="converter-card">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>currency_exchange</mat-icon>
+                Currency Converter
+            </mat-card-title>
+            <mat-card-subtitle>Convert currencies with real-time exchange rates</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="conversionForm" (ngSubmit)="onConvert()">
+                <div class="form-row">
+                    <mat-form-field appearance="outline" class="currency-field">
+                        <mat-label>From Currency</mat-label>
+                        <mat-select formControlName="fromCurrency">
+                            <mat-option *ngFor="let currency of supportedCurrencies" [value]="currency">
+                                {{ getCurrencyName(currency) }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <button mat-icon-button type="button" class="swap-button" (click)="onSwapCurrencies()"
+                        matTooltip="Swap currencies">
+                        <mat-icon>swap_horiz</mat-icon>
+                    </button>
+
+                    <mat-form-field appearance="outline" class="currency-field">
+                        <mat-label>To Currency</mat-label>
+                        <mat-select formControlName="toCurrency">
+                            <mat-option *ngFor="let currency of supportedCurrencies" [value]="currency">
+                                {{ getCurrencyName(currency) }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field appearance="outline" class="amount-field">
+                    <mat-label>Amount</mat-label>
+                    <input matInput type="number" formControlName="amount" step="0.01" min="0.01">
+                    <mat-error *ngIf="amount?.hasError('required')">Amount is required</mat-error>
+                    <mat-error *ngIf="amount?.hasError('min')">Amount must be greater than 0</mat-error>
+                </mat-form-field>
+
+                <!-- Current Exchange Rate -->
+                <div class="rate-display" *ngIf="currentRate">
+                    <mat-icon>trending_up</mat-icon>
+                    <span>1 {{ currentRate.fromCurrency }} = {{ currentRate.rate | number:'1.4-4' }} {{
+                        currentRate.toCurrency }}</span>
+                    <small>Updated: {{ currentRate.timestamp | date:'medium' }}</small>
+                </div>
+
+                <div class="button-row">
+                    <button mat-raised-button class="btn-itau-convert" type="submit"
+                        [disabled]="conversionForm.invalid || isLoading">
+                        <mat-icon *ngIf="!isLoading">attach_money</mat-icon>
+                        <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+                        {{ isLoading ? 'Converting...' : 'Convert' }}
+                    </button>
+
+                    <button mat-stroked-button class="btn-itau-secondary" type="button" (click)="onReset()"
+                        [disabled]="isLoading">
+                        <mat-icon>refresh</mat-icon>
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Conversion Result -->
+    <mat-card class="result-card" *ngIf="conversionResult">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>check_circle</mat-icon>
+                Conversion Result
+            </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="result-display">
+                <div class="amount-display">
+                    <div class="original-amount">
+                        <span class="amount">{{ conversionResult.originalAmount | number:'1.2-2' }}</span>
+                        <span class="currency">{{ conversionResult.fromCurrency }}</span>
+                    </div>
+
+                    <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+
+                    <div class="converted-amount">
+                        <span class="amount">{{ conversionResult.convertedAmount | number:'1.2-2' }}</span>
+                        <span class="currency">{{ conversionResult.toCurrency }}</span>
+                    </div>
+                </div>
+
+                <mat-divider></mat-divider>
+
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="label">Exchange Rate:</span>
+                        <span class="value">{{ conversionResult.exchangeRate | number:'1.4-4' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Rate Source:</span>
+                        <span class="value">{{ conversionResult.rateSource }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Converted At:</span>
+                        <span class="value">{{ conversionResult.timestamp | date:'medium' }}</span>
+                    </div>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>
