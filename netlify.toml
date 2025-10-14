@@ -1,9 +1,9 @@
 # Netlify Configuration for Currency Exchange Banking
-# Production build settings
+# Production build settings for enterprise deployment
 
 [build]
-  publish = "frontend/dist/currency-converter"
-  command = "cd frontend && npm run build"
+  publish = "frontend/dist/netlify-production"
+  command = "cd frontend && npm run build:prod && npm run build:netlify"
 
 [build.environment]
   NODE_VERSION = "18"
