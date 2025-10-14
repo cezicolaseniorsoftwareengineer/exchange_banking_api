@@ -133,14 +133,11 @@ jspm_packages/
 /out-tsc/
 /bazel-out
 
-# Frontend build directories (temporary)
-frontend/dist/netlify-deploy/
-frontend/dist/netlify-final/
-frontend/dist/currency-converter/*.js
-frontend/dist/currency-converter/*.css
-frontend/dist/currency-converter/*.map
-!frontend/dist/currency-converter/index.html
-!frontend/dist/currency-converter/assets/
+# Deployment directories (should not be in repository)
+frontend/dist/netlify-*/
+frontend/dist/*-deploy*/
+netlify.toml
+_redirects
 
 # Environment variables
 .env

@@ -49,8 +49,7 @@
                                     "maximumError": "4kb"
                                 }
                             ],
-                            "outputHashing": "all",
-                            "baseHref": "./"
+                            "outputHashing": "all"
                         },
                         "development": {
                             "buildOptimizer": false,
