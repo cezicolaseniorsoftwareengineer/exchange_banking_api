@@ -10,44 +10,49 @@
 
         <mat-card-content>
             <form [formGroup]="conversionForm" (ngSubmit)="onConvert()">
-                <div class="form-row">
-                    <mat-form-field appearance="outline" class="currency-field">
-                        <mat-label>From Currency</mat-label>
-                        <mat-select formControlName="fromCurrency">
-                            <mat-option *ngFor="let currency of supportedCurrencies" [value]="currency">
-                                {{ getCurrencyName(currency) }}
-                            </mat-option>
-                        </mat-select>
+                <div class="form-section">
+                    <div class="currency-row">
+                        <mat-form-field appearance="outline" class="currency-field">
+                            <mat-label>From Currency</mat-label>
+                            <mat-select formControlName="fromCurrency">
+                                <mat-option *ngFor="let currency of supportedCurrencies" [value]="currency">
+                                    {{ getCurrencyName(currency) }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <button mat-icon-button type="button" class="swap-button" (click)="onSwapCurrencies()"
+                            matTooltip="Swap currencies">
+                            <mat-icon>swap_horiz</mat-icon>
+                        </button>
+
+                        <mat-form-field appearance="outline" class="currency-field">
+                            <mat-label>To Currency</mat-label>
+                            <mat-select formControlName="toCurrency">
+                                <mat-option *ngFor="let currency of supportedCurrencies" [value]="currency">
+                                    {{ getCurrencyName(currency) }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <mat-form-field appearance="outline" class="amount-field">
+                        <mat-label>Amount</mat-label>
+                        <input matInput type="number" formControlName="amount" step="0.01" min="0.01" placeholder="100">
+                        <mat-error *ngIf="amount?.hasError('required')">Amount is required</mat-error>
+                        <mat-error *ngIf="amount?.hasError('min')">Amount must be greater than 0</mat-error>
                     </mat-form-field>
 
-                    <button mat-icon-button type="button" class="swap-button" (click)="onSwapCurrencies()"
-                        matTooltip="Swap currencies">
-                        <mat-icon>swap_horiz</mat-icon>
-                    </button>
-
-                    <mat-form-field appearance="outline" class="currency-field">
-                        <mat-label>To Currency</mat-label>
-                        <mat-select formControlName="toCurrency">
-                            <mat-option *ngFor="let currency of supportedCurrencies" [value]="currency">
-                                {{ getCurrencyName(currency) }}
-                            </mat-option>
-                        </mat-select>
-                    </mat-form-field>
-                </div>
-
-                <mat-form-field appearance="outline" class="amount-field">
-                    <mat-label>Amount</mat-label>
-                    <input matInput type="number" formControlName="amount" step="0.01" min="0.01">
-                    <mat-error *ngIf="amount?.hasError('required')">Amount is required</mat-error>
-                    <mat-error *ngIf="amount?.hasError('min')">Amount must be greater than 0</mat-error>
-                </mat-form-field>
-
-                <!-- Current Exchange Rate -->
-                <div class="rate-display" *ngIf="currentRate">
-                    <mat-icon>trending_up</mat-icon>
-                    <span>1 {{ currentRate.fromCurrency }} = {{ currentRate.rate | number:'1.4-4' }} {{
-                        currentRate.toCurrency }}</span>
-                    <small>Updated: {{ currentRate.timestamp | date:'medium' }}</small>
+                    <!-- Current Exchange Rate -->
+                    <div class="rate-display" *ngIf="currentRate">
+                        <mat-icon>trending_up</mat-icon>
+                        <div class="rate-info">
+                            <span class="rate-text">1 {{ currentRate.fromCurrency }} = {{ currentRate.rate |
+                                number:'1.4-4' }} {{
+                                currentRate.toCurrency }}</span>
+                            <small class="rate-timestamp">Updated: {{ currentRate.timestamp | date:'medium' }}</small>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="button-row">
