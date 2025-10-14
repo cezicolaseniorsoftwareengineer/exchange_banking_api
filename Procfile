@@ -1,0 +1,1 @@
+web: java -Djava.version=17 -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/currency-converter-api-1.0.0.jar
